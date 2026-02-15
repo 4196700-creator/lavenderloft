@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Lavender Loft</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background: linear-gradient(to bottom, #e6d8ff, #d1b3ff);
+            text-align: center;
+            color: #4d4d4d;
+        }
+
+
+        h1 {
+            color: #6a4f9d;
+        }
+
+
+        section {
+            padding: 40px 20px;
+        }
+
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            background: #9c7ad7;
+            color: white;
+            cursor: pointer;
+        }
+
+
+        button:hover { background: #7e5c9e; }
+
+
+        textarea {
+            width: 80%;
+            max-width: 500px;
+            height: 100px;
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #a77db3;
+        }
+
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            background: #9c7ad7;
+            border-radius: 50%;
+            margin: 20px auto;
+            animation: breathe 6s infinite;
+        }
+
+
+        @keyframes breathe {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+
+
+        .game-circle {
+            width: 50px;
+            height: 50px;
+            background: #6a4f9d;
+            border-radius: 50%;
+            position: relative;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+
+
+        .message-board {
+            background: #f3e6ff;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #7d6a9d;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<h1>💜 Lavender Loft 💜</h1>
+<p>Take a deep breath. You’re safe here.</p>
+
+
+<!-- Journal -->
+<section>
+    <h2>📝 Journal</h2>
+    <textarea id="journal"></textarea><br>
+    <button onclick="saveJournal()">Save Entry</button>
+</section>
+
+
+<!-- Sounds -->
+<section>
+    <h2>🌧 Relaxing Sounds</h2>
+    <button onclick="toggleRain()">Rain</button>
+    <button onclick="toggleOcean()">Ocean</button>
+    <button onclick="toggleMusic()">Music</button>
+</section>
+
+
+<!-- Breathing -->
+<section>
+    <h2>🧘 Breathing Exercise</h2>
+    <div class="breathing-circle"></div>
+    <p>Breathe in... Breathe out...</p>
+</section>
+
+
+<!-- Message Board -->
+<section>
+    <h2>💬 Anonymous Message Board</h2>
+    <div class="message-board">
+        <textarea id="messageInput" placeholder="Share something kind..."></textarea><br>
+        <button onclick="postMessage()">Post</button>
+        <div id="messages"></div>
+    </div>
+</section>
+
+
+<!-- Game -->
+<section>
+    <h2>🎮 Calming Tap Game</h2>
+    <p>Tap the circle to relax 🌿</p>
+    <div class="game-circle" onclick="moveCircle(this)"></div>
+</section>
+
+
+<audio id="rainSound" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<audio id="oceanSound" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+<audio id="musicSound" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+
+
+<script>
+    // Journal
+    function saveJournal() {
+        localStorage.setItem("journalEntry", document.getElementById("journal").value);
+        alert("Saved 🌿");
+    }
+
+
+    document.getElementById("journal").value = localStorage.getItem("journalEntry") || "";
+
+
+    // Sounds
+    const rain = document.getElementById("rainSound");
+    const ocean = document.getElementById("oceanSound");
+    const music = document.getElementById("musicSound");
+
+
+    function toggleRain() { rain.paused ? rain.play() : rain.pause(); }
+    function toggleOcean() { ocean.paused ? ocean.play() : ocean.pause(); }
+    function toggleMusic() { music.paused ? music.play() : music.pause(); }
+
+
+    // Message Board
+    function postMessage() {
+        const input = document.getElementById("messageInput");
+        const message = document.createElement("p");
+        message.textContent = input.value;
+        document.getElementById("messages").appendChild(message);
+        input.value = "";
+    }
+
+
+    // Game
+    function moveCircle(circle) {
+        circle.style.left = Math.random() * 200 + "px";
+        circle.style.top = Math.random() * 100 + "px";
+    }
+</script>
+
+
+<footer>
+    © 2026 Lavender Loft - A place for peace
+</footer>
+
+
+</body>
+</html>
